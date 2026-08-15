@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>李安琪 · 个人简历</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 加载动画 -->
+  <div class="loader" id="loader">
+    <div class="ink-drop">
+      <svg viewBox="0 0 100 100">
+        <circle class="ink-circle" cx="50" cy="50" r="0"/>
+        <circle class="ink-circle delay-1" cx="50" cy="50" r="0"/>
+        <circle class="ink-circle delay-2" cx="50" cy="50" r="0"/>
+      </svg>
+    </div>
+    <p class="loader-text">墨韵初开</p>
+  </div>
+
+  <!-- 滚动进度条 -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- 导航栏 -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="brand-seal">琪</span>
+      <span class="brand-text">安琪</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero">首页</a></li>
+      <li><a href="#about">关于</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#projects">项目</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero 区域 -->
+  <section class="hero" id="hero">
+    <!-- 水墨远山背景 -->
+    <div class="hero-bg">
+      <svg class="mountain-bg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="mountainGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#4A5568;stop-opacity:0.15"/>
+            <stop offset="100%" style="stop-color:#4A5568;stop-opacity:0.05"/>
+          </linearGradient>
+          <linearGradient id="mountainGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#2C2C2C;stop-opacity:0.1"/>
+            <stop offset="100%" style="stop-color:#2C2C2C;stop-opacity:0.03"/>
+          </linearGradient>
+          <linearGradient id="mountainGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#7B9B8F;stop-opacity:0.08"/>
+            <stop offset="100%" style="stop-color:#7B9B8F;stop-opacity:0.02"/>
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="80%" cy="30%">
+            <stop offset="0%" style="stop-color:#B89968;stop-opacity:0.2"/>
+            <stop offset="100%" style="stop-color:#B89968;stop-opacity:0"/>
+          </radialGradient>
+        </defs>
+        <!-- 日光 -->
+        <rect width="100%" height="100%" fill="url(#sunGlow)"/>
+        <!-- 远山层 -->
+        <path d="M0,600 Q200,500 400,550 Q600,480 800,520 Q1000,450 1200,500 Q1400,420 1600,480 Q1800,400 1920,450 L1920,1080 L0,1080 Z" fill="url(#mountainGrad3)" class="mountain-layer layer-3"/>
+        <path d="M0,700 Q300,600 600,650 Q900,550 1200,620 Q1500,520 1920,580 L1920,1080 L0,1080 Z" fill="url(#mountainGrad2)" class="mountain-layer layer-2"/>
+        <path d="M0,800 Q400,700 800,750 Q1200,650 1600,720 Q1800,680 1920,700 L1920,1080 L0,1080 Z" fill="url(#mountainGrad1)" class="mountain-layer layer-1"/>
+        <!-- 云雾 -->
+        <ellipse class="cloud cloud-1" cx="300" cy="400" rx="200" ry="30" fill="white" opacity="0.3"/>
+        <ellipse class="cloud cloud-2" cx="1200" cy="350" rx="250" ry="35" fill="white" opacity="0.25"/>
+        <ellipse class="cloud cloud-3" cx="800" cy="500" rx="180" ry="25" fill="white" opacity="0.2"/>
+      </svg>
+    </div>
+    
+    <div class="hero-content">
+      <h1 class="hero-name" id="heroName"></h1>
+      <p class="hero-title">后端软件开发 · AI 项目落地方向</p>
+      <div class="hero-divider">
+        <span class="divider-dot"></span>
+        <span class="divider-line"></span>
+        <span class="divider-dot"></span>
+      </div>
+      <p class="hero-quote">「留白处皆是意境，墨色间自有乾坤」</p>
+    </div>
+    
+    <div class="scroll-hint">
+      <span>向下探索</span>
+      <div class="scroll-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 水墨过渡 -->
+  <div class="ink-divider">
+    <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="inkGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#4A5568;stop-opacity:0"/>
+          <stop offset="50%" style="stop-color:#2C2C2C;stop-opacity:0.4"/>
+          <stop offset="100%" style="stop-color:#4A5568;stop-opacity:0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,40 Q150,20 300,35 T600,40 T900,30 T1200,40 L1200,80 L0,80 Z" fill="url(#inkGrad1)" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <!-- 关于我 -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title fade-in">
+        <span class="title-cn">关于我</span>
+        <span class="title-en">About Me</span>
+      </h2>
+      <div class="about-content fade-in">
+        <div class="about-avatar">
+          <div class="avatar-circle">
+            <span class="avatar-char">琪</span>
+            <div class="avatar-ring"></div>
+          </div>
+        </div>
+        <div class="about-text">
+          <p class="about-intro">成都大学化学专业本科在读，对计算机技术与内容创作充满热情。</p>
+          <p>擅长 <strong>Vibe Coding</strong>（AI 辅助编程），能独立完成从想法、开发到部署上线的完整项目闭环；同时具备自媒体运营思维，善于用作品与内容表达自己。</p>
+          <div class="about-tags">
+            <span class="tag">独立开发</span>
+            <span class="tag">AI 辅助编程</span>
+            <span class="tag">自媒体运营</span>
+            <span class="tag">产品思维</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 水墨过渡 -->
+  <div class="ink-divider">
+    <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="inkGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#7B9B8F;stop-opacity:0"/>
+          <stop offset="50%" style="stop-color:#4A5568;stop-opacity:0.35"/>
+          <stop offset="100%" style="stop-color:#7B9B8F;stop-opacity:0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,35 Q200,15 400,30 T800,35 T1200,30 L1200,80 L0,80 Z" fill="url(#inkGrad2)" opacity="0.25"/>
+    </svg>
+  </div>
+
+  <!-- 实习经历 -->
+  <section class="experience" id="experience">
+    <div class="container">
+      <h2 class="section-title fade-in">
+        <span class="title-cn">实习经历</span>
+        <span class="title-en">Experience</span>
+      </h2>
+      <div class="experience-card fade-in">
+        <div class="exp-header">
+          <div class="exp-company">
+            <h3>四川星辰科技有限公司</h3>
+            <span class="exp-badge">实习中</span>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-position">销售岗</span>
+            <span class="exp-time">2025.07.23 – 至今</span>
+          </div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-highlight">
+            <div class="highlight-number">18</div>
+            <div class="highlight-text">团队规模</div>
+          </div>
+          <div class="exp-details">
+            <p>负责销售团队管理与业务拓展，带领18人团队完成销售目标。通过数据驱动的方式优化销售流程，提升团队整体业绩表现。</p>
+            <ul class="exp-achievements">
+              <li>团队管理与协调，制定销售策略与目标分解</li>
+              <li>客户关系维护与商务谈判</li>
+              <li>销售数据分析与业绩追踪</li>
+              <li>跨部门协作与资源调配</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 水墨过渡 -->
+  <div class="ink-divider">
+    <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="inkGradExp" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#4A5568;stop-opacity:0"/>
+          <stop offset="50%" style="stop-color:#2C2C2C;stop-opacity:0.3"/>
+          <stop offset="100%" style="stop-color:#4A5568;stop-opacity:0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,35 Q200,15 400,30 T800,35 T1200,30 L1200,80 L0,80 Z" fill="url(#inkGradExp)" opacity="0.2"/>
+    </svg>
+  </div>
+
+  <!-- 教育背景 -->
+  <section class="education" id="education">
+    <div class="container">
+      <h2 class="section-title fade-in">
+        <span class="title-cn">教育背景</span>
+        <span class="title-en">Education</span>
+      </h2>
+      <div class="timeline fade-in">
+        <div class="timeline-item">
+          <div class="timeline-dot">
+            <span class="dot-inner"></span>
+          </div>
+          <div class="timeline-content">
+            <h3>成都大学</h3>
+            <p class="timeline-meta">化学专业 · 本科在读 | 2026.09 – 至今</p>
+            <p>主修课程：化学</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">
+            <span class="dot-inner"></span>
+          </div>
+          <div class="timeline-content">
+            <h3>新乡市第一中学</h3>
+            <p class="timeline-meta">高中</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 水墨过渡 -->
+  <div class="ink-divider">
+    <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="inkGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#B89968;stop-opacity:0"/>
+          <stop offset="50%" style="stop-color:#4A5568;stop-opacity:0.3"/>
+          <stop offset="100%" style="stop-color:#B89968;stop-opacity:0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,30 Q300,10 600,35 T1200,30 L1200,80 L0,80 Z" fill="url(#inkGrad3)" opacity="0.2"/>
+    </svg>
+  </div>
+
+  <!-- 技能展示 -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <h2 class="section-title fade-in">
+        <span class="title-cn">专业技能</span>
+        <span class="title-en">Skills</span>
+      </h2>
+      <div class="skills-grid fade-in">
+        <div class="skill-item">
+          <div class="skill-circle" data-percent="90">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="skillGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#B89968"/>
+                  <stop offset="100%" style="stop-color:#7B9B8F"/>
+                </linearGradient>
+              </defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#skillGrad1)"/>
+            </svg>
+            <div class="skill-label">
+              <span class="skill-icon">⚡</span>
+              <span class="skill-name">Vibe Coding</span>
+              <span class="skill-percent">90%</span>
+            </div>
+          </div>
+          <p class="skill-desc">AI 辅助开发，快速将需求落地为可上线产品</p>
+        </div>
+        <div class="skill-item">
+          <div class="skill-circle" data-percent="85">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="skillGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#7B9B8F"/>
+                  <stop offset="100%" style="stop-color:#4A5568"/>
+                </linearGradient>
+              </defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#skillGrad2)"/>
+            </svg>
+            <div class="skill-label">
+              <span class="skill-icon">🚀</span>
+              <span class="skill-name">独立开发</span>
+              <span class="skill-percent">85%</span>
+            </div>
+          </div>
+          <p class="skill-desc">从 0 到 1 完成并部署上线项目的完整经验</p>
+        </div>
+        <div class="skill-item">
+          <div class="skill-circle" data-percent="75">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="skillGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#4A5568"/>
+                  <stop offset="100%" style="stop-color:#B89968"/>
+                </linearGradient>
+              </defs>
+              <circle class="skill-bg" cx="60" cy="60" r="52"/>
+              <circle class="skill-fill" cx="60" cy="60" r="52" stroke="url(#skillGrad3)"/>
+            </svg>
+            <div class="skill-label">
+              <span class="skill-icon">📱</span>
+              <span class="skill-name">自媒体运营</span>
+              <span class="skill-percent">75%</span>
+            </div>
+          </div>
+          <p class="skill-desc">用作品与内容表达，具备运营思维</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 水墨过渡 -->
+  <div class="ink-divider">
+    <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="inkGrad4" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#4A5568;stop-opacity:0"/>
+          <stop offset="50%" style="stop-color:#2C2C2C;stop-opacity:0.35"/>
+          <stop offset="100%" style="stop-color:#4A5568;stop-opacity:0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,35 Q250,5 500,30 T1000,25 T1200,35 L1200,80 L0,80 Z" fill="url(#inkGrad4)" opacity="0.25"/>
+    </svg>
+  </div>
+
+  <!-- 项目经历 -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <h2 class="section-title fade-in">
+        <span class="title-cn">项目经历</span>
+        <span class="title-en">Projects</span>
+      </h2>
+      <div class="projects-grid fade-in">
+        <div class="project-card">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3>Galgame 游戏开发</h3>
+            <div class="card-tags">
+              <span>独立开发</span>
+              <span>部署上线</span>
+            </div>
+            <p>独立完成一款 Galgame 游戏从策划、开发到部署上线的完整流程，覆盖剧本编写、程序逻辑、资源整合与线上发布等环节。</p>
+            <a href="../galgame/index.html" target="_blank" class="game-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              开始游戏
+            </a>
+            <p class="card-note">注：部分作品因服务器额度限制暂时下架</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3>AI PPT 制作</h3>
+            <div class="card-tags">
+              <span>AI 辅助</span>
+              <span>PPT 设计</span>
+              <span>内容策划</span>
+            </div>
+            <p>利用 AI 工具辅助完成 PPT 内容策划与视觉设计，高效输出专业演示文稿。涵盖选题分析、内容架构、视觉排版全流程。</p>
+            <a href="选择焦虑_Paragraph3_展示.pptx" target="_blank" class="game-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+              查看 PPT
+            </a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="card-accent"></div>
+          <div class="card-content">
+            <h3>校园信息小程序</h3>
+            <div class="card-tags">
+              <span>WorkBuddy</span>
+              <span>小程序</span>
+              <span>云服务</span>
+            </div>
+            <p>使用 WorkBuddy 独立设计开发，聚焦保研、转专业等校园高频信息场景。已规划部署至云服务，获得计算机学院工作室学长学姐的技术协作与学校教师支持。</p>
+            <p class="card-note">后续计划通过 GitHub 进行多人协作开发与迭代上线</p>
+            <a href="https://github.com/Echo3132" target="_blank" rel="noopener noreferrer" class="game-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
+              </svg>
+              GitHub 仓库
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 水墨过渡 -->
+  <div class="ink-divider">
+    <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="inkGrad5" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#7B9B8F;stop-opacity:0"/>
+          <stop offset="50%" style="stop-color:#4A5568;stop-opacity:0.3"/>
+          <stop offset="100%" style="stop-color:#7B9B8F;stop-opacity:0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,30 Q400,10 800,35 T1200,30 L1200,80 L0,80 Z" fill="url(#inkGrad5)" opacity="0.2"/>
+    </svg>
+  </div>
+
+  <!-- 联系方式 -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title fade-in">
+        <span class="title-cn">联系方式</span>
+        <span class="title-en">Contact</span>
+      </h2>
+      <div class="contact-grid fade-in">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+          </div>
+          <div class="contact-info">
+            <span class="contact-label">电话</span>
+            <a href="tel:15637310336">156-3731-0336</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div class="contact-info">
+            <span class="contact-label">邮箱</span>
+            <a href="mailto:1956851646@qq.com">1956851646@qq.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
+            </svg>
+          </div>
+          <div class="contact-info">
+            <span class="contact-label">GitHub</span>
+            <a href="https://github.com/Echo3132" target="_blank" rel="noopener noreferrer">github.com/Echo3132</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页尾 -->
+  <footer class="footer">
+    <div class="footer-landscape">
+      <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="footerGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#4A5568"/>
+            <stop offset="100%" style="stop-color:#7B9B8F"/>
+          </linearGradient>
+          <linearGradient id="footerGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#2C2C2C"/>
+            <stop offset="100%" style="stop-color:#4A5568"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,180 Q100,120 200,150 Q350,80 500,130 Q600,60 750,110 Q900,40 1000,90 Q1100,50 1200,80 L1200,200 L0,200 Z" fill="url(#footerGrad1)" opacity="0.15"/>
+        <path d="M0,190 Q200,140 400,170 Q600,100 800,150 Q1000,80 1200,120 L1200,200 L0,200 Z" fill="url(#footerGrad2)" opacity="0.1"/>
+      </svg>
+    </div>
+    <div class="footer-content">
+      <div class="footer-seal">
+        <span>琪</span>
+      </div>
+      <p class="footer-text">李安琪 · 个人简历</p>
+      <p class="footer-sub">以代码为笔，以创意为墨</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
